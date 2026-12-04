@@ -154,8 +154,9 @@ jobs:
     if: ${{ !cancelled() && needs.review.outputs.status != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Resolving a review thread is refused with pull-requests: write alone.
     permissions:
-      contents: read
+      contents: write
       pull-requests: write
     steps:
       - name: Checkout the scripts
