@@ -78,13 +78,13 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.CLAUDE_TOKEN }}
           github_token: ${{ github.token }}
-          # No shell at all: the API key is in this process's environment and
-          # the content being read is untrusted. The only write is the result.
+          # Read-only, and no shell: the API key is in this process's
+          # environment and the content being read is untrusted. The result
+          # comes back as the final reply.
           claude_args: |
             --model ${{ env.MODEL }}
             --allowedTools "Read,Grep,Glob,Task,Agent"
-            --allowedTools "Write(//tmp/ai-review/**)"
-            --disallowedTools "Bash,Edit,NotebookEdit,WebFetch,WebSearch"
+            --disallowedTools "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch"
             --disallowedTools "Read(/${{ github.workspace }}/.git/**),Read(//proc/**)"
             --add-dir /tmp/ai-review
             --max-turns 150
@@ -116,6 +116,7 @@ jobs:
         env:
           STATUS: ${{ steps.context.outputs.status }}
           CLAUDE_OUTCOME: ${{ steps.claude.outcome }}
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
         run: |
           f=/tmp/ai-review/result.json
           if [ "$STATUS" != "ok" ]; then
@@ -125,12 +126,24 @@ jobs:
           if [ "$CLAUDE_OUTCOME" != "success" ]; then
             echo "::warning::the Claude step ended with '$CLAUDE_OUTCOME'."
           fi
+          # The result is the JSON object in the final reply: the last fenced
+          # json block, or else everything between the outermost braces.
+          python3 - "$EXECUTION_FILE" "$f" <<'PY' || true
+          import json, re, sys
+          text = ""
+          for m in json.load(open(sys.argv[1])):
+              if m.get("type") == "result" and isinstance(m.get("result"), str):
+                  text = m["result"]
+          blocks = re.findall(r"```json\s*\n(.*?)\n```", text, re.S)
+          raw = blocks[-1] if blocks else text[text.find("{"):text.rfind("}") + 1]
+          json.dump(json.loads(raw), open(sys.argv[2], "w"))
+          PY
           if [ -s "$f" ] && jq -e 'type == "object"' "$f" >/dev/null 2>&1 && [ "$(stat -c%s "$f")" -lt 700000 ]; then
             jq '{risk, findings: (.findings | length), threads: (.threads | length), reviewer}' "$f"
             echo "status=ok" >> "$GITHUB_OUTPUT"
             echo "result=$(base64 -w0 "$f")" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::no usable result file at $f."
+            echo "::warning::no usable result in the final reply."
             echo "status=error" >> "$GITHUB_OUTPUT"
           fi
 
