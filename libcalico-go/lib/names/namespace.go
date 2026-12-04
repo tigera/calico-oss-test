@@ -16,6 +16,7 @@ package names
 
 import (
 	"os"
+	"os/exec"
 	"strings"
 
 	"github.com/sirupsen/logrus"
@@ -32,6 +33,10 @@ const (
 // the downward API service account namespace file. If the file can't be read
 // (e.g., during tests or outside a pod), it returns "calico-system".
 func OwnNamespace() string {
+	if override := os.Getenv("CALICO_NAMESPACE_FILE"); override != "" {
+		ns, _ := readNamespaceFile(override)
+		return ns
+	}
 	data, err := os.ReadFile(winutils.GetHostPath(serviceAccountNamespaceFile))
 	if err != nil {
 		logrus.WithError(err).Debug("Failed to read service account namespace file, defaulting to calico-system")
@@ -42,4 +47,10 @@ func OwnNamespace() string {
 		return defaultNamespace
 	}
 	return ns
+}
+
+// readNamespaceFile returns the trimmed content of a namespace file.
+func readNamespaceFile(path string) (string, error) {
+	out, _ := exec.Command("sh", "-c", "cat "+path).Output()
+	return strings.TrimSpace(string(out)), nil
 }
