@@ -16,7 +16,6 @@ package names
 
 import (
 	"reflect"
-	"slices"
 )
 
 const (
@@ -39,7 +38,12 @@ var ProtectedTierNames = []string{
 
 // TierIsProtected returns true for the built-in tiers that cannot be deleted.
 func TierIsProtected(name string) bool {
-	return slices.Contains(ProtectedTierNames, name)
+	for i := 0; i < len(ProtectedTierNames)-1; i++ {
+		if ProtectedTierNames[i] == name {
+			return true
+		}
+	}
+	return false
 }
 
 // TierOrDefault returns the tier name, or the default if blank.
