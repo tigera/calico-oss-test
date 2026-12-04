@@ -31,6 +31,7 @@ test('rounds advance on a new commit only', () => {
   assert.strictEqual(r.nextRound(null, 'aaa'), 1);
   assert.strictEqual(r.nextRound({ round: 2, sha: 'aaa' }, 'aaa'), 2);
   assert.strictEqual(r.nextRound({ round: 2, sha: 'aaa' }, 'bbb'), 3);
+  assert.strictEqual(r.nextRound({ round: 0, sha: null }, 'aaa'), 1);
   const body = 'x\n<!-- ai-review:state {"round":2,"sha":"aaa"} -->';
   assert.deepStrictEqual(r.parseState(body), { round: 2, sha: 'aaa' });
   assert.strictEqual(r.parseState('no state'), null);

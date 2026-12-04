@@ -505,7 +505,9 @@ async function post({ github, context, core }) {
   listed('Findings over the comment limit', plan.overflow);
   if (plan.repeated.length > 0) lines.push('', `<sub>${plan.repeated.length} finding(s) were raised in an earlier round and not repeated.</sub>`);
   if (notes.length > 0) lines.push('', ...notes.map((n) => `> ${n}`));
-  lines.push('', `<!-- ai-review:state ${JSON.stringify({ round, sha: pr.head.sha, verdict: decision.verdict })} -->`);
+  // A run that did not finish does not use up a round.
+  const state = status === 'error' ? { round: round - 1, sha: null } : { round, sha: pr.head.sha };
+  lines.push('', `<!-- ai-review:state ${JSON.stringify({ ...state, verdict: decision.verdict })} -->`);
   const body = lines.join('\n');
 
   const sticky = await findSticky(github, owner, repo, number);
