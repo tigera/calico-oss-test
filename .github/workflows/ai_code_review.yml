@@ -72,6 +72,9 @@ jobs:
         continue-on-error: true
         env:
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
+          # Subagents start in the background by default, and a headless
+          # session then ends before they report.
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
         with:
           anthropic_api_key: ${{ secrets.CLAUDE_TOKEN }}
           github_token: ${{ github.token }}
