@@ -33,7 +33,8 @@ you judge it.
 ## Step 2: start the specialists
 
 Start one subagent for each path in `lenses`, all in one message so they run in
-parallel. Give each one this task, with its own lens path filled in:
+parallel. Wait for every one of them to report before you go to step 3. Give
+each one this task, with its own lens path filled in:
 
 > Read your instructions in `<lens path>`. Read `/tmp/ai-review/context.json`
 > and `/tmp/ai-review/diff.patch`. The repository is checked out at the PR head
