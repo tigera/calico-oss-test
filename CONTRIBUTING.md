@@ -1,6 +1,6 @@
 # Contributing to the Calico Codebase
 
-Thanks for considering contributing to Calico! This document outlines the canonical procedure for contributing new features
+Thanks for considering a contribution to Calico! This document outlines the canonical procedure for contributing new features
 and bugfixes to Calico. Following these steps will help ensure that your contribution gets merged quickly and
 efficiently.
 
