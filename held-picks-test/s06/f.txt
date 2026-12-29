@@ -2,7 +2,7 @@ s06 line 01
 s06 line 02
 s06 line 03
 s06 line 04
-s06 line 05 changed by A
+s06 line 05 changed by A then B
 s06 line 06
 s06 line 07
 s06 line 08
