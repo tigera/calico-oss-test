@@ -15035,7 +15035,7 @@ spec:
         # It can be deleted if this is a fresh installation, or if you have already
         # upgraded to use calico-ipam.
         - name: upgrade-ipam
-          image: quay.io/calico/calico:master-held-test-r2a
+          image: quay.io/calico/calico:master-held-test-r2b
           imagePullPolicy: IfNotPresent
           command: ["/usr/bin/calico-ipam", "-upgrade"]
           envFrom:
