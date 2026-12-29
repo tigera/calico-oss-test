@@ -1,5 +1,5 @@
 r2 s12 new file line 01
 r2 s12 new file line 02
-r2 s12 new file line 03
+r2 s12 new file line 03 changed by B
 r2 s12 new file line 04
 r2 s12 new file line 05
