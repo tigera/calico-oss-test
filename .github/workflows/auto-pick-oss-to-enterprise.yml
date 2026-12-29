@@ -565,6 +565,7 @@ jobs:
     # issues: write only to label a held source PR, with github.token.
     permissions:
       contents: read
+      pull-requests: write
       issues: write
     env:
       # Common, NON-secret values. github.token is read-only here apart from
