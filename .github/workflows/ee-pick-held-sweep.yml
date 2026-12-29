@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MERGE_CAT_SHA: "3aee903e59d38b116531bcb791f54fdf98a07196"
+  MERGE_CAT_SHA: "8d8d77c25fc9d33f227b9b3dd35d3b0108a5630f"
   FULL_RUN_CRON: "17 */3 * * *"
   ENT_FULL_REPO: tigera/calico-enterprise-test
 
@@ -134,6 +134,7 @@ jobs:
           echo "unlabel=${unlabel:-[]}" >> "$GITHUB_OUTPUT"
           echo "errors=${errors:-1}" >> "$GITHUB_OUTPUT"
           echo "Merge Cat errors: ${errors:-1}"
+          echo "Merge Cat API calls: $(sed -n 's/^api_calls=//p' "$RUNNER_TEMP/merge-cat.out" | tail -n 1)"
           # The log names Enterprise PRs, so it is kept only encrypted.
           if [ "${errors:-1}" != "0" ]; then
             gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 \

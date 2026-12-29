@@ -174,7 +174,7 @@ jobs:
         continue-on-error: true
         env:
           LOG_KEY: ${{ secrets.TIGERA_BOT_PAT_READONLY }}
-          MERGE_CAT_SHA: "3aee903e59d38b116531bcb791f54fdf98a07196"
+          MERGE_CAT_SHA: "8d8d77c25fc9d33f227b9b3dd35d3b0108a5630f"
           TRIGGERED_BY_ACTION: ee-pick-deps
           TRIGGER_MERGE_SHA: ${{ steps.resolve.outputs.sha }}
           BOT_GITHUB_TOKEN: ${{ secrets.TIGERA_BOT_PAT_READONLY }}
@@ -203,6 +203,7 @@ jobs:
           failed="$(sed -n 's/^error=//p' "$RUNNER_TEMP/merge-cat.out" | tail -n 1)"
           case "$hold" in true|false) ;; *) failed=true ;; esac
           echo "hold check: hold=${hold:-unset} error=${failed:-false}"
+          echo "Merge Cat API calls: $(sed -n 's/^api_calls=//p' "$RUNNER_TEMP/merge-cat.out" | tail -n 1)"
           echo "hold=${hold}" >> "$GITHUB_OUTPUT"
           echo "deps_error=${failed:-false}" >> "$GITHUB_OUTPUT"
           # The log names Enterprise PRs, so it is kept only encrypted.
