@@ -180,7 +180,7 @@ jobs:
           BOT_GITHUB_TOKEN: ${{ secrets.TIGERA_BOT_PAT_READONLY }}
           ENT_OWNER: tigera
           ENT_REPO: calico-enterprise-test
-          ENT_REPO_URL: https://github.com/tigera/calico-enterprise-test.git
+          ENT_REPO_URL: https://github.com/tigera/calico-enterprise-test-missing.git
           OSS_OWNER: tigera
           OSS_REPO: calico-oss-test
           OSS_REPO_URL: https://github.com/tigera/calico-oss-test.git
