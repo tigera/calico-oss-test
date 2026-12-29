@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   sweep:
-    if: github.repository == 'projectcalico/calico'
+    if: github.repository == 'tigera/calico-oss-test'
     runs-on: ubuntu-latest
     steps:
       - name: Look for held PRs
@@ -53,11 +53,11 @@ jobs:
           TRIGGERED_BY_ACTION: ee-pick-release
           BOT_GITHUB_TOKEN: ${{ secrets.TIGERA_BOT_PAT_READONLY }}
           ENT_OWNER: tigera
-          ENT_REPO: calico-private
-          ENT_REPO_URL: https://github.com/tigera/calico-private.git
-          OSS_OWNER: projectcalico
-          OSS_REPO: calico
-          OSS_REPO_URL: https://github.com/projectcalico/calico.git
+          ENT_REPO: calico-enterprise-test
+          ENT_REPO_URL: https://github.com/tigera/calico-enterprise-test.git
+          OSS_OWNER: tigera
+          OSS_REPO: calico-oss-test
+          OSS_REPO_URL: https://github.com/tigera/calico-oss-test.git
         run: |
           trap 'rm -rf "$RUNNER_TEMP/merge-cat" "$RUNNER_TEMP/calico-enterprise" "$RUNNER_TEMP"/merge-cat.*' EXIT
           git clone --quiet --depth 1 --branch "$MERGE_CAT_REF" \

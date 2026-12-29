@@ -54,7 +54,7 @@ env:
   # This workflow's flow: OSS master -> EE master.
   SOURCE_REPO: ${{ github.repository }}
   SOURCE_REF: master
-  TARGET_REPO: tigera/calico-private
+  TARGET_REPO: tigera/calico-enterprise-test
   TARGET_BRANCH: master
   EXTRA_LABELS: merge-oss-cherry-pick
   TITLE_PREFIX: "[OSS pick] "
@@ -70,7 +70,7 @@ jobs:
     # dispatch of master's own workflow, and only on this repo (forks syncing
     # master have no secrets).
     if: >
-      github.repository == 'projectcalico/calico' &&
+      github.repository == 'tigera/calico-oss-test' &&
       ((github.event_name == 'workflow_run' &&
         github.event.workflow_run.head_repository.full_name == github.repository &&
         github.event.workflow_run.head_branch == 'master' &&
@@ -172,11 +172,11 @@ jobs:
           TRIGGER_MERGE_SHA: ${{ steps.resolve.outputs.sha }}
           BOT_GITHUB_TOKEN: ${{ secrets.TIGERA_BOT_PAT_READONLY }}
           ENT_OWNER: tigera
-          ENT_REPO: calico-private
-          ENT_REPO_URL: https://github.com/tigera/calico-private.git
-          OSS_OWNER: projectcalico
-          OSS_REPO: calico
-          OSS_REPO_URL: https://github.com/projectcalico/calico.git
+          ENT_REPO: calico-enterprise-test
+          ENT_REPO_URL: https://github.com/tigera/calico-enterprise-test.git
+          OSS_OWNER: tigera
+          OSS_REPO: calico-oss-test
+          OSS_REPO_URL: https://github.com/tigera/calico-oss-test.git
         run: |
           # Both clones keep the token in .git/config, and the agent runs next on this runner.
           trap 'rm -rf "$RUNNER_TEMP/merge-cat" "$RUNNER_TEMP/calico-enterprise" "$RUNNER_TEMP"/merge-cat.*' EXIT
@@ -545,7 +545,7 @@ jobs:
       # TOKEN is deliberately NOT job-wide: it stays per-notify step. (There is no
       # Claude step in this job, but keeping the pattern avoids a future slip.)
       GH_TOKEN: ${{ github.token }}
-      TARGET_LABEL: calico-private
+      TARGET_LABEL: calico-enterprise-test
       PICK_NOTIFY_MAP: ${{ vars.SLACK_NOTIFY_MAP }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
