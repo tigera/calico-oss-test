@@ -2,7 +2,7 @@ s27b line 01
 s27b line 02
 s27b line 03
 s27b line 04
-s27b line 05 changed by A
+s27b line 05 changed by A then B
 s27b line 06
 s27b line 07
 s27b line 08
