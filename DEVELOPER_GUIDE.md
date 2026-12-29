@@ -4,7 +4,7 @@ This document describes how to set up a development environment for Calico, as w
 
 Additional developer docs can be found in [hack/docs](hack/docs).
 
-## Prerequisites:
+## Prerequisites for local builds:
 
 These build instructions assume you have a Linux build environment with:
 
