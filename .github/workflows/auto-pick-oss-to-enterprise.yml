@@ -587,7 +587,7 @@ jobs:
           needs.pick.outputs.escalated != 'true' &&
           needs.pick.outputs.export == 'ready'
         env:
-          TARGET_TOKEN: ${{ secrets.TIGERA_BOT_PAT }}
+          TARGET_TOKEN: ${{ secrets.CALI_BOT_PAT }}
           SOURCE_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ needs.pick.outputs.pr }}
           MERGE_SHA: ${{ needs.pick.outputs.sha }}
