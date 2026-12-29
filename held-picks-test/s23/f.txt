@@ -2,7 +2,7 @@ s23 line 01
 s23 line 02
 s23 line 03
 s23 line 04
-s23 line 05 changed by A
+s23 line 05 changed by A then B
 s23 line 06
 s23 line 07
 s23 line 08
