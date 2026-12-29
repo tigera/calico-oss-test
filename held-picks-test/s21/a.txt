@@ -2,7 +2,7 @@ s21-a line 01
 s21-a line 02
 s21-a line 03
 s21-a line 04
-s21-a line 05 changed by A
+s21-a line 05 changed by A then B
 s21-a line 06
 s21-a line 07
 s21-a line 08
