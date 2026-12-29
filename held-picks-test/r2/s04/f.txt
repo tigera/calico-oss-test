@@ -1,6 +1,6 @@
 r2 s04 line 01
 r2 s04 line 02
-r2 s04 line 03
+r2 s04 line 03 changed in OSS
 r2 s04 line 04
 r2 s04 line 05
 r2 s04 line 06
