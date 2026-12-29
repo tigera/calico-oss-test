@@ -1,0 +1,18 @@
+name: Bot API budget probe
+
+# Test only: prints the bot account's remaining REST budget. The rate_limit call is free.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remaining calls for the bot token
+        env:
+          T_RO: ${{ secrets.TIGERA_BOT_PAT_READONLY }}
+        run: |
+          curl -s -H "Authorization: Bearer $T_RO" https://api.github.com/rate_limit |
+            jq -r '.resources.core | "budget: remaining=\(.remaining) used=\(.used) limit=\(.limit) reset=\(.reset | todate)"'
