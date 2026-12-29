@@ -17,7 +17,7 @@ s21-b line 16
 s21-b line 17
 s21-b line 18
 s21-b line 19
-s21-b line 20
+s21-b line 20 changed by B
 s21-b line 21
 s21-b line 22
 s21-b line 23
