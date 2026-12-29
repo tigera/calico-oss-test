@@ -2,7 +2,7 @@ s14 line 01
 s14 line 02
 s14 line 03
 s14 line 04
-s14 line 05 changed by A
+s14 line 05 changed by A then B
 s14 line 06
 s14 line 07
 s14 line 08
