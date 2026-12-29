@@ -120,7 +120,7 @@ jobs:
               echo "skipped #$n: already released"
               continue
             fi
-            if ! gh workflow run auto-pick-oss-to-enterprise.yml --ref master -f pr="$n"; then
+            if ! gh workflow run auto-pick-oss-to-enterprise.yml -R "$REPO" --ref master -f pr="$n"; then
               # Put the label back so the next sweep retries this PR.
               gh api "repos/$REPO/issues/$n/labels" -f 'labels[]=ee-pick-held' > /dev/null ||
                 echo "::error::could not re-add ee-pick-held to #$n"
