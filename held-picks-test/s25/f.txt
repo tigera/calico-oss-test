@@ -2,11 +2,11 @@ s25 line 01
 s25 line 02
 s25 line 03
 s25 line 04
-s25 line 05 changed by A
+s25 line 05 changed by A then B
 s25 line 06
 s25 line 07
 s25 line 08
-s25 line 09
+s25 line 09 changed by B
 s25 line 10
 s25 line 11
 s25 line 12
