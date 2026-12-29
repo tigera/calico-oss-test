@@ -7,7 +7,7 @@ r2 c01 line 06
 r2 c01 line 07
 r2 c01 line 08
 r2 c01 line 09
-r2 c01 line 10
+r2 c01 line 10 changed by B
 r2 c01 line 11
 r2 c01 line 12
 r2 c01 line 13
@@ -17,7 +17,7 @@ r2 c01 line 16
 r2 c01 line 17
 r2 c01 line 18
 r2 c01 line 19
-r2 c01 line 20 changed by A
+r2 c01 line 20 changed again by B
 r2 c01 line 21
 r2 c01 line 22
 r2 c01 line 23
