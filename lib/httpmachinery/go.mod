@@ -8,7 +8,7 @@ require (
 	github.com/go-playground/validator/v10 v10.30.2
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/mux v1.8.1
-	github.com/klauspost/compress v1.20.0
+	github.com/klauspost/compress v1.20.2
 	github.com/onsi/gomega v1.39.1
 	github.com/projectcalico/calico/lib/std v0.0.0-00010101000000-000000000000
 	github.com/stretchr/testify v1.11.1
